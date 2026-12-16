@@ -48,12 +48,13 @@ public class MouseInput extends MouseAdapter {
             }
         }
 
-        else if(x>=270 && x<=1060 && y>=55 && y<=515){
+        else if(x>270 && x<=1060 && y>55 && y<=515 && getRow(y)>0 && getColumn(x)>0){
 ///////////////////////////////if one of them is true and we choose where is it planted its planted:\ //////////////////
             if(sunS){
                long suncooldown = System.currentTimeMillis() - sun;
                 if(suncooldown> 3000 && HUD.SunNum >= 50){
                     handler.addObject(new SunFlower(columnPlanting[getColumn(x)-1],row[getRow(y)-1] , ID.SunFlower ,handler));
+                    HUD.SunNum -= 50;
                     sun = System.currentTimeMillis();
                     sunS = false;
                 }
@@ -63,6 +64,7 @@ public class MouseInput extends MouseAdapter {
                 long peacooldown  = System.currentTimeMillis() - peashooter;
                 if (peacooldown>3000 && HUD.SunNum >=100){
                     handler.addObject(new PeaShooter(columnPlanting[getColumn(x)-1],row[getRow(y)-1] ,ID.PeaShooter,handler));
+                    HUD.SunNum -= 100;
                     peashooter = System.currentTimeMillis();
                     peashooterS=false;
                 }
@@ -73,6 +75,7 @@ public class MouseInput extends MouseAdapter {
                 long repeacooldown = System.currentTimeMillis() - repeater;
                 if(repeacooldown>3000 && HUD.SunNum >=200){
                     handler.addObject(new RePeater(columnPlanting[getColumn(x)-1],row[getRow(y)-1] ,ID.ReaPeater ,handler));
+                    HUD.SunNum -= 200;
                     repeater = System.currentTimeMillis();
                     repeaterS = false;
                 }
@@ -83,6 +86,7 @@ public class MouseInput extends MouseAdapter {
                 long potatocooldown = System.currentTimeMillis() - potato;
                 if(potatocooldown>3000 && HUD.SunNum >=25){
                     handler.addObject(new Potato(columnPlanting[getColumn(x)-1],row[getRow(y)-1] ,ID.Potato ,handler));
+                    HUD.SunNum -= 25;
                     potato =System.currentTimeMillis();
                     potatoS=false;
                 }

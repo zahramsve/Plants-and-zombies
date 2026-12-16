@@ -17,6 +17,12 @@ public class winForm extends MouseAdapter {
         winframe.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         winframe.setResizable(false);
         winframe.setIconImage(icon.getImage());
+
+        // win screen: one label showing the win picture (used to be an IntelliJ GUI Designer form)
+        Label1 = new JLabel(new ImageIcon("win pic.jpg"));
+        panel1 = new JPanel(new BorderLayout());
+        panel1.add(Label1, BorderLayout.WEST);
+
         Game.zombieCTimer.cancel();
         GameWindow.frame.setVisible(false);
     }

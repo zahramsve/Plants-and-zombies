@@ -28,12 +28,13 @@ public class Game extends Canvas implements Runnable{
     static Timer zombieCTimer;
     public Game(){
 //////////////////////////////////////// Go to gamewindow class that our frame is in that //////////////////////////////
-        new GameWindow(Width,Height , "PLANTS VS ZOMBIES" , this);
         handler = new Handler();
         this.addMouseListener(new MouseInput(handler));
-        zombieCome();
         hud = new HUD();
         r= new Random();
+        zombieCome();
+        // GameWindow starts the game thread, so everything it uses must exist first
+        new GameWindow(Width,Height , "PLANTS VS ZOMBIES" , this);
     }
 
     public synchronized void start(){
@@ -45,11 +46,14 @@ public class Game extends Canvas implements Runnable{
 
     public synchronized void stop(){
 //////////////////////////////////////////////////For stop game/////////////////////////////////////////////////////////
-        try {
-            thread.join(); //join stop the thread
-            running = false;
-        } catch (InterruptedException e) {
-            e.printStackTrace();
+        running = false;
+        // a thread can't join itself: run() calls stop() when the loop ends, so only wait when called from elsewhere
+        if(Thread.currentThread() != thread){
+            try {
+                thread.join();
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
         }
     }
 
@@ -127,40 +131,43 @@ public class Game extends Canvas implements Runnable{
             TimerTask task = new TimerTask() {
                 @Override
                 public void run() {
+                    if(!running){
+                        // game already lost: stop spawning and don't show the win screen
+                        cancel();
+                        return;
+                    }
+                    if(zombieComing < zombieNumber){
                         int zombiePlace = r.nextInt(row.length);
                         int zombieType = r.nextInt(2);
                         if(zombieType == 0){
                             handler.addObject(new NormalZombie(1100,row[zombiePlace], ID.NormalZombie ,handler));
-                            zombieComing++;
                         }
-                        else if(zombieType == 1){
+                        else{
                             handler.addObject(new ConeHeadZombie(1100,row[zombiePlace]-13, ID.ConeHeadZombie , handler));
-                            zombieComing++;
                         }
-
-                        if(zombieComing==zombieNumber){
-                            for(int i=0 ; i<handler.object.size() ;i++) {
-                                Entity tempObject = handler.object.get(i);
-                                Zombies temp = (Zombies) handler.object.get(i);
-                                if (tempObject.getId() == ID.NormalZombie || tempObject.getId() == ID.ConeHeadZombie){
-                                    if(tempObject.getX() != 240 && temp.getHealth()==0){
-                                        if(winCheck){
-                                            winForm s = new winForm();
-                                            s.winframe.setSize(Width-53, Height);
-                                            s.winframe.setVisible(true);
-                                            s.winframe.setLocationRelativeTo(null);
-                                            s.winframe.setContentPane(s.panel1);
-                                            s.winframe.addMouseListener(new winForm());
-                                            MouseInput.overClick=true;
-                                            winCheck=false;
-                                        }
-
-                                    }
-                                }
-                            }
+                        zombieComing++;
+                        return;
+                    }
+                    // all zombies have come: the player wins once none of them is left on the field
+                    for(int i=0 ; i<handler.object.size() ;i++) {
+                        ID id = handler.object.get(i).getId();
+                        if(id == ID.NormalZombie || id == ID.ConeHeadZombie){
+                            return;
                         }
-//                        System.out.println("zc:" +zombieComing);
-//                    System.out.println("zn:"+zombieNumber);
+                    }
+                    if(winCheck){
+                        winCheck=false;
+                        running=false;
+                        SwingUtilities.invokeLater(() -> {
+                            winForm s = new winForm();
+                            s.winframe.setSize(Width-53, Height);
+                            s.winframe.setVisible(true);
+                            s.winframe.setLocationRelativeTo(null);
+                            s.winframe.setContentPane(s.panel1);
+                            s.winframe.addMouseListener(s);
+                            MouseInput.overClick=true;
+                        });
+                    }
                 }
             };
             zombieCTimer.scheduleAtFixedRate(task,5000,5000);

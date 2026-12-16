@@ -7,6 +7,12 @@ public class HUD {
     private boolean check=true , check2=true;
     public static int HEALTH =100 , SunNum = 50;
 
+    public HUD(){
+        // reset for every new game; use the starting sun from the settings menu if it was set
+        HEALTH = 100;
+        SunNum = Main.SunNSp > 0 ? Main.SunNSp : 50;
+    }
+
     public void tick(){
         if(check){
             Timer timer = new Timer();
@@ -34,7 +40,6 @@ public class HUD {
     }
 
     public void render(Graphics g){
-        if(Main.SunNSp>0) SunNum = Main.SunNSp;
         g.setColor(Color.gray);
         g.fillRect(120,10,200,20);
         g.setColor(Color.green);

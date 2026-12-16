@@ -1,7 +1,5 @@
 import javax.swing.*;
 import java.awt.*;
-import java.util.Timer;
-import java.util.TimerTask;
 
 public class Pea extends Plants{
     Handler handler;
@@ -24,17 +22,8 @@ public class Pea extends Plants{
             Entity tempObject = handler.object.get(i);
             if (tempObject.getId() == ID.NormalZombie || tempObject.getId() == ID.ConeHeadZombie) {
                 if(getBounds().intersects(tempObject.getBounds())){
-
-                    java.util.Timer remove = new Timer();
-
-                    TimerTask rTask = new TimerTask() {
-                        @Override
-                        public void run() {
-                            Health=0;
-                        }
-                    };
-
-                    remove.schedule(rTask, 10);
+                    // removed in render(), after the zombie has registered the hit in its tick()
+                    Health=0;
                 }
             }
         }
@@ -47,7 +36,7 @@ public class Pea extends Plants{
 //        g2d.draw(getBounds());
         g.drawImage(pea.getImage() , x+50,y+15,null);
 
-        if(Health==0){
+        if(Health<=0){
              handler.removeObject(this);
         }
     }

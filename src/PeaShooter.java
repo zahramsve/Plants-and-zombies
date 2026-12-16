@@ -72,9 +72,9 @@ public class PeaShooter extends Plants{
             checkF = false;
         }
 
-        if(Health==0){
-            healthtimer.cancel();
-            peatimer.cancel();
+        if(Health<=0){
+            if(healthtimer != null) healthtimer.cancel();
+            if(peatimer != null) peatimer.cancel();
             handler.removeObject(this);
         }
 

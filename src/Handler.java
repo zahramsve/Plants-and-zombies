@@ -25,9 +25,7 @@ public class Handler {
         g.drawImage(Loose.getImage() ,0,0,Game.Width,Game.Height-47,null);
 //        g.setColor(Color.BLACK);
 //        g.drawLine(700,200,700,600);
-        for (int i=0 ; i<object.size();i++){
-            removeObject(object.get(i));
-        }
+        object.clear();
     }
     public void winGame(Graphics g){
         Game.running = false;
@@ -36,9 +34,7 @@ public class Handler {
         System.out.println("win tar");
 //        g.setColor(Color.BLACK);
 //        g.drawLine(700,200,700,600);
-        for (int i=0 ; i<object.size();i++){
-            removeObject(object.get(i));
-        }
+        object.clear();
     }
 
 

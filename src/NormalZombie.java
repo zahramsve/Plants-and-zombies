@@ -1,12 +1,9 @@
 import javax.swing.*;
 import java.awt.*;
-import java.util.Timer;
-import java.util.TimerTask;
 
 public class NormalZombie extends Zombies {
 
     Handler handler;
-    private Timer startAgain;
     static boolean nonLoose=true;
     public NormalZombie(int x, int y, ID id ,Handler handler) {
         super(x, y, id);
@@ -24,6 +21,7 @@ public class NormalZombie extends Zombies {
     }
 
     private void collision(){
+        boolean blocked = false;
         for(int i=0 ; i<handler.object.size() ;i++){
             Entity tempObject = handler.object.get(i);
             if(tempObject.getId() == ID.pea )
@@ -36,18 +34,7 @@ public class NormalZombie extends Zombies {
             else if(tempObject.getId() == ID.SunFlower ||tempObject.getId() == ID.PeaShooter||tempObject.getId() == ID.ReaPeater)
             {
                 if(getBounds().intersects(tempObject.getBounds())){
-                    velX=0d;
-                    startAgain = new Timer();
-
-                    TimerTask startTask = new TimerTask() {
-                        @Override
-                        public void run() {
-
-                            velX = -0.000000000001d;
-                        }
-                    };
-
-                    startAgain.schedule(startTask, 3000);
+                    blocked = true;
                 }
             }
             else if(tempObject.getId() == ID.Potato){
@@ -57,6 +44,7 @@ public class NormalZombie extends Zombies {
             }
 
         }
+        velX = blocked ? 0d : -0.000000000001d;
     }
 
     public void render(Graphics g) {
@@ -67,7 +55,7 @@ public class NormalZombie extends Zombies {
 //        g2d.draw(getBounds());
         g.drawImage(zombies.getImage() , x, y,null);
 
-        if(Health ==0){
+        if(Health<=0){
             handler.removeObject(this);
         }
 

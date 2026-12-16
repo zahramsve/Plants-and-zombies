@@ -58,8 +58,8 @@ public class SunFlower extends Plants{
 //        g.setColor(Color.black);
 //        g2d.draw(getBounds());
         g.drawImage(sunFlower.getImage() , x, y,null);
-        suntimer = new Timer();
         if(sunTimer){
+            suntimer = new Timer();
             TimerTask task = new TimerTask() {
                 @Override
                 public void run() {
@@ -71,8 +71,9 @@ public class SunFlower extends Plants{
         }
 
 
-        if(Health==0) {
-            healthtimer.cancel();
+        if(Health<=0) {
+            if(healthtimer != null) healthtimer.cancel();
+            if(suntimer != null) suntimer.cancel();
             handler.removeObject(this);
         }
 

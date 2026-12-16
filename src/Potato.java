@@ -48,7 +48,7 @@ public class Potato extends Plants{
         g.setColor(Color.white);
         g.drawRect(x+5,y+75,60,5);
 
-        if(Health==0){
+        if(Health<=0){
             handler.removeObject(this);
         }
 
